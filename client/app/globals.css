@@ -1,0 +1,215 @@
+@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(82, 82, 91, 0.6) rgba(24, 24, 27, 0.5);
+}
+
+
+
+:root {
+  --app-font: var(--font-en), sans-serif;
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+html[lang="fa"] {
+  --app-font: var(--font-fa), sans-serif;
+  scroll-behavior: smooth;
+}
+
+
+body {
+  background: #09090b;
+  color: var(--background);
+  font-family: var(--app-font);
+}
+
+
+ 
+.react-international-phone-wrapper {
+  position: relative;
+}
+
+.react-international-phone-input-container {
+  display: flex !important;
+  width: 100%;
+}
+
+.react-international-phone-country-selector-button {
+  border-radius: 0.5rem 0 0 0.5rem !important;
+  padding: 0 8px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  transition: background-color 0.2s !important;
+}
+
+.react-international-phone-country-selector-button:hover {
+  background-color: #1f1f23 !important;
+}
+
+.react-international-phone-input {
+  border-radius: 0 0.5rem 0.5rem 0 !important;
+  padding-left: 8px !important;
+  flex: 1 !important;
+}
+
+.react-international-phone-input:focus {
+  outline: none !important;
+  border-color: rgba(14, 165, 233, 0.5) !important;
+  box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.1) !important;
+}
+
+.react-international-phone-dial-code-prefix {
+  color: #a1a1aa !important;
+  margin-right: 4px !important;
+}
+
+ 
+.react-international-phone-country-selector-dropdown {
+  z-index: 50 !important;
+  border-radius: 0.5rem !important;
+  background-color: #18181b !important;
+  border: 1px solid #27272a !important;
+  max-height: 300px !important;
+  overflow-y: auto !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5) !important;
+  min-width: 280px !important;
+}
+
+.react-international-phone-country-selector-dropdown__list-item {
+  padding: 8px 12px !important;
+  transition: background-color 0.15s !important;
+}
+
+.react-international-phone-country-selector-dropdown__list-item:hover {
+  background-color: #27272a !important;
+}
+
+.react-international-phone-country-selector-dropdown__list-item--focused {
+  background-color: #27272a !important;
+}
+
+.react-international-phone-country-selector-dropdown__country-name {
+  color: #f4f4f5 !important;
+  font-size: 13px !important;
+}
+
+.react-international-phone-country-selector-dropdown__country-dial-code {
+  color: #a1a1aa !important;
+  font-size: 13px !important;
+}
+
+.react-international-phone-country-selector-dropdown__list-item-divider {
+  border-color: #27272a !important;
+}
+
+/* استایل برای حالت dark mode */
+.react-international-phone-country-selector-dropdown__search {
+  border-bottom: 1px solid #27272a !important;
+}
+
+.react-international-phone-country-selector-dropdown__search-input {
+  background-color: #09090b !important;
+  color: #f4f4f5 !important;
+  border: 1px solid #27272a !important;
+  border-radius: 0.375rem !important;
+  padding: 8px 12px !important;
+}
+
+.react-international-phone-country-selector-dropdown__search-input::placeholder {
+  color: #71717a !important;
+}
+
+.react-international-phone-country-selector-dropdown__list-item img {
+  border-radius: 2px !important;
+}
+
+
+/* ============================================
+   Scrollbar Styles (Dark Theme)
+   ============================================ */
+
+/* Webkit browsers (Chrome, Safari, Edge) */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: rgba(24, 24, 27, 0.5); /* zinc-900/50 */
+  border-radius: 4px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(82, 82, 91, 0.6); /* zinc-600/60 */
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(113, 113, 122, 0.8); /* zinc-500/80 */
+}
+
+*::-webkit-scrollbar-thumb:active {
+  background: rgba(161, 161, 170, 0.9); /* zinc-400/90 */
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+
+
+/* ============================================
+   Custom Scroll Utility Class
+   (برای containerهای خاص مثل MessagesTab)
+   ============================================ */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: rgba(9, 9, 11, 0.3); /* zinc-950/30 */
+  border-radius: 3px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(63, 63, 70, 0.7); /* zinc-700/70 */
+  border-radius: 3px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(82, 82, 91, 0.9);
+}
+
+/* ============================================
+   Hide scrollbar but keep functionality
+   (اگه جایی خواستی کاملاً مخفی باشه)
+   ============================================ */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

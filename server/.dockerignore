@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+.git/
+**/bin/
+**/obj/
+appsettings.Development.json
+node_modules/

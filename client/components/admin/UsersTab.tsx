@@ -1,0 +1,240 @@
+//components/admin/UsersTab.tsx
+"use client";
+
+import { useState, useEffect } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { User } from "@/types";
+import StatusBadge from "./StatusBadge";
+import { Search, Plus, Pencil, Trash2, Loader2 } from "lucide-react";
+import { useLanguageContext } from "@/contexts/LanguageContext";
+import { createUserAction, deleteUserAction } from "@/lib/actions/users";
+import { DateText } from "../ui/DateText";
+
+const translations = {
+  fa: {
+    searchPlaceholder: "جستجو بر اساس نام یا ایمیل...",
+    newUser: "کاربر جدید",
+    name: "نام",
+    email: "ایمیل",
+    status: "وضعیت",
+    date: "تاریخ",
+    actions: "عملیات",
+    deleteConfirm: "آیا از حذف این کاربر اطمینان دارید؟",
+    fullName: "نام کامل",
+    emailPlaceholder: "ایمیل",
+    password: "رمز عبور",
+    phone: "شماره تماس",
+    submit: "ثبت",
+    cancel: "انصراف",
+  },
+  en: {
+    searchPlaceholder: "Search by name or email...",
+    newUser: "New User",
+    name: "Name",
+    email: "Email",
+    status: "Status",
+    date: "Date",
+    actions: "Actions",
+    deleteConfirm: "Are you sure you want to delete this user?",
+    fullName: "Full Name",
+    emailPlaceholder: "Email",
+    password: "Password",
+    phone: "Phone",
+    submit: "Submit",
+    cancel: "Cancel",
+  },
+};
+
+interface Props {
+  users: User[];
+  onRefresh: () => void;
+}
+
+export default function UsersTab({ users, onRefresh }: Props) {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const { locale } = useLanguageContext();
+  const t = translations[locale];
+  
+  const [search, setSearch] = useState(searchParams.get("search") || "");
+  const [showForm, setShowForm] = useState(false);
+
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      const params = new URLSearchParams(window.location.search);
+      if (search) {
+        params.set("search", search);
+      } else {
+        params.delete("search");
+      }
+      router.push(`/admin/users?${params.toString()}`);
+    }, 500);
+
+    return () => clearTimeout(timer);
+  }, [search, router]);
+
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center gap-3">
+        <div className="relative flex-1">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
+          <input
+            type="text"
+            placeholder={t.searchPlaceholder}
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="w-full bg-zinc-950 border border-zinc-800 rounded-lg pl-10 pr-4 py-2 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-sky-500/50"
+          />
+        </div>
+        <button
+          onClick={() => setShowForm(!showForm)}
+          className="flex items-center gap-2 bg-sky-600 hover:bg-sky-500 text-white text-sm font-medium rounded-lg px-4 py-2 transition-colors whitespace-nowrap"
+        >
+          <Plus className="w-4 h-4" />
+          {t.newUser}
+        </button>
+      </div>
+
+      {showForm && <UserForm onClose={() => setShowForm(false)} onSuccess={onRefresh} />}
+
+      <div className="bg-zinc-900/40 border border-zinc-800 rounded-xl overflow-hidden">
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm table-fixed">
+            <colgroup>
+              <col className="w-[25%]" />
+              <col className="w-[30%]" />
+              <col className="w-[15%]" />
+              <col className="w-[18%]" />
+              <col className="w-[12%]" />
+            </colgroup>
+            <thead>
+              <tr className="border-b border-zinc-800 bg-zinc-900/60">
+                <th className="text-left px-4 py-3 font-medium text-zinc-400 border-r border-zinc-800">
+                  {t.name}
+                </th>
+                <th className="text-left px-4 py-3 font-medium text-zinc-400 border-r border-zinc-800">
+                  {t.email}
+                </th>
+                <th className="text-center px-4 py-3 font-medium text-zinc-400 border-r border-zinc-800">
+                  {t.status}
+                </th>
+                <th className="text-center px-4 py-3 font-medium text-zinc-400 border-r border-zinc-800">
+                  {t.date}
+                </th>
+                <th className="text-center px-4 py-3 font-medium text-zinc-400">
+                  {t.actions}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {users.length === 0 ? (
+                <tr>
+                  <td colSpan={5} className="text-center py-8 text-zinc-500">
+                    {locale === "fa" ? "کاربری یافت نشد" : "No users found"}
+                  </td>
+                </tr>
+              ) : (
+                users.map((user) => (
+                  <UserRow key={user.id} user={user} onRefresh={onRefresh} />
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function UserRow({ user, onRefresh }: { user: User; onRefresh: () => void }) {
+  const { locale } = useLanguageContext();
+  const t = translations[locale];
+  const [loading, setLoading] = useState(false);
+
+  async function handleDelete() {
+    if (!confirm(t.deleteConfirm)) return;
+    setLoading(true);
+    try {
+      await deleteUserAction(user.id);
+      onRefresh();
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <tr className="border-b border-zinc-800/50 hover:bg-zinc-900/50 transition-colors">
+      <td className="px-4 py-3 text-zinc-200 border-r border-zinc-800/50 align-middle">
+        <div className="truncate">{user.fullName}</div>
+      </td>
+      <td className="px-4 py-3 text-zinc-400 border-r border-zinc-800/50 align-middle">
+        <div className="truncate">{user.email}</div>
+      </td>
+      <td className="px-4 py-3 border-r border-zinc-800/50">
+        <div className="flex items-center justify-center h-full">
+          <StatusBadge status={user.isActive ? "active" : "inactive"} type="user" />
+        </div>
+      </td>
+      <td className="px-4 py-3 text-zinc-500 text-xs border-r border-zinc-800/50 align-middle text-center">
+        {<DateText value={(user.createdAt)}/>}
+      </td>
+      <td className="px-4 py-3 align-middle">
+        <div className="flex items-center justify-center gap-2">
+          <button className="p-1.5 text-zinc-400 hover:text-sky-400 hover:bg-sky-500/10 rounded-lg transition-colors">
+            <Pencil className="w-3.5 h-3.5" />
+          </button>
+          <button
+            onClick={handleDelete}
+            disabled={loading}
+            className="p-1.5 text-zinc-400 hover:text-rose-400 hover:bg-rose-500/10 rounded-lg transition-colors"
+          >
+            {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}
+          </button>
+        </div>
+      </td>
+    </tr>
+  );
+}
+
+function UserForm({ onClose, onSuccess }: { onClose: () => void; onSuccess: () => void }) {
+  const { locale } = useLanguageContext();
+  const t = translations[locale];
+  const [loading, setLoading] = useState(false);
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setLoading(true);
+    const fd = new FormData(e.currentTarget);
+    try {
+      await createUserAction({
+        email: fd.get("email") as string,
+        password: fd.get("password") as string,
+        fullName: fd.get("fullName") as string,
+        phone: fd.get("phone") as string,
+        isAdmin: false,
+      });
+      onSuccess();
+      onClose();
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="bg-zinc-900/60 border border-zinc-800 rounded-xl p-5 space-y-3">
+      <div className="grid grid-cols-2 gap-3">
+        <input name="fullName" placeholder={t.fullName} required className="bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-sky-500/50 focus:outline-none" />
+        <input name="email" type="email" placeholder={t.emailPlaceholder} required className="bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-sky-500/50 focus:outline-none" />
+        <input name="password" type="password" placeholder={t.password} required className="bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-sky-500/50 focus:outline-none" />
+        <input name="phone" placeholder={t.phone} className="bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-sky-500/50 focus:outline-none" />
+      </div>
+      <div className="flex items-center gap-2">
+        <button type="submit" disabled={loading} className="bg-sky-600 hover:bg-sky-500 text-white text-sm rounded-lg px-4 py-2 transition-colors">
+          {loading ? "..." : t.submit}
+        </button>
+        <button type="button" onClick={onClose} className="text-zinc-400 text-sm hover:text-zinc-200 px-3 py-2">{t.cancel}</button>
+      </div>
+    </form>
+  );
+}
