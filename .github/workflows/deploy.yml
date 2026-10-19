@@ -18,6 +18,8 @@ jobs:
           script: |
             cd /opt/personalweb
             git pull origin main
-            docker compose build --build-arg NEXT_PUBLIC_API_URL=${{ vars.NEXT_PUBLIC_API_URL }}
+             docker compose build \
+              --build-arg NEXT_PUBLIC_BACKEND_URL=${{ vars.NEXT_PUBLIC_BACKEND_URL }} \
+              --build-arg NEXT_PUBLIC_APP_URL=${{ vars.NEXT_PUBLIC_APP_URL }}
             docker compose up -d
             docker image prune -f
