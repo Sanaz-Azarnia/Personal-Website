@@ -91,13 +91,13 @@ export default function RegisterForm() {
 
   async function onSubmit(data: RegisterFormData) {
     setError(null);
-  
+
     const finalPhoneNumber = data.phoneNumber || phoneValue;
     if (!finalPhoneNumber || finalPhoneNumber === "+") {
       setError("Please enter a valid phone number");
       return;
     }
-  
+
     try {
       const formData = new FormData();
       formData.append("firstName", data.firstName);
@@ -105,14 +105,14 @@ export default function RegisterForm() {
       formData.append("email", data.email);
       formData.append("password", data.password);
       formData.append("phoneNumber", finalPhoneNumber);
-  
+
       const result = await registerAction(formData);
-  
+
       if (result?.error) {
         setError(result.error);
         return;
       }
-  
+
       router.push(`/verify-email?email=${encodeURIComponent(data.email)}`);
     } catch (err) {
       setError("An unexpected error occurred");
@@ -195,7 +195,7 @@ export default function RegisterForm() {
             {t.phoneNumber}
           </label>
 
-          
+
           <input
             type="hidden"
             {...register("phoneNumber")}
@@ -214,7 +214,7 @@ export default function RegisterForm() {
                 backgroundColor: "#09090b",
                 border: "1px solid #27272a",
                 borderRadius: "0 0.5rem 0.5rem 0",
-                color: "#ffffff",
+                color: "#a1a1aa",
                 height: "48px",
                 fontSize: "14px",
                 width: "100%",
@@ -223,13 +223,28 @@ export default function RegisterForm() {
                 buttonStyle: {
                   backgroundColor: "#09090b",
                   border: "1px solid #27272a",
-                  color: "#ffffff",
+                  color: "#a1a1aa",
                   borderRight: "none",
                   borderRadius: "0.5rem 0 0 0.5rem",
                   height: "48px",
                 },
+                dropdownStyleProps: {
+                  style: {
+                    backgroundColor: "#09090b",
+                    border: "1px solid #27272a",
+                    color: "#a1a1aa",
+                  },
+                  listItemStyle: {
+                    color: "#a1a1aa",
+                  },
+                  listItemCountryNameStyle: {
+                    color: "#a1a1aa",
+                  },
+                  listItemDialCodeStyle: {
+                    color: "#a1a1aa",  
+                  },
+                },
               }}
-            
             />
           </div>
           {errors.phoneNumber && (
