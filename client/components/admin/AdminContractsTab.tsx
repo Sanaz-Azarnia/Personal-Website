@@ -162,7 +162,7 @@ export default function AdminContractsTab({
           {t.contractsCount.replace("{count}", String(filtered.length))}
         </span>
       </div>
-
+  
       <div className="flex items-center gap-4 flex-wrap">
         <div className="relative flex-1 min-w-[200px]">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
@@ -189,8 +189,8 @@ export default function AdminContractsTab({
           </select>
         </div>
       </div>
-
-      <div className="space-y-4">
+  
+      <div className="space-y-4 max-h-[calc(100vh-300px)] overflow-y-auto custom-scroll pr-2">
         {filtered.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-16 text-zinc-600">
             <FileText className="w-12 h-12 mb-3" />

@@ -62,9 +62,8 @@ export default function OverviewTab({ profile, contracts, requests, messages }: 
 
   return (
     <div className="space-y-6">
-       
       {unreadCount > 0 && (
-        <div className="bg-amber-500/10 border border-amber-500/25 rounded-xl px-5 py-4 flex items-center justify-between">
+        <div className="bg-amber-500/10 border border-amber-500/25 rounded-xl px-4 md:px-5 py-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="relative">
               <Bell className="w-5 h-5 text-amber-400" />
@@ -78,25 +77,23 @@ export default function OverviewTab({ profile, contracts, requests, messages }: 
           </div>
           <Link
             href="/user/messages"
-            className="text-amber-400 hover:text-amber-300 text-sm font-medium px-3 py-1.5 rounded-lg hover:bg-amber-500/10 transition-colors"
+            className="text-amber-400 hover:text-amber-300 text-sm font-medium px-3 py-1.5 rounded-lg hover:bg-amber-500/10 transition-colors whitespace-nowrap"
           >
             {t.viewMessages}
           </Link>
         </div>
       )}
-
-      {/* Profile Card */}
-      <div className="bg-zinc-900/60 border border-zinc-800 rounded-xl p-6">
+  
+      <div className="bg-zinc-900/60 border border-zinc-800 rounded-xl p-4 md:p-6">
         <h2 className="text-zinc-100 font-semibold text-lg mb-4 flex items-center gap-2">
           <User className="w-5 h-5 text-emerald-400" />
           {t.profile}
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-4">
           <InfoRow icon={User} label={t.name} value={`${profile.firstName} ${profile.lastName}`} />
           <InfoRow icon={Mail} label={t.email} value={profile.email} />
           <InfoRow icon={Phone} label={t.phone} value={profile.phoneNumber} />
-          <InfoRow icon={Calendar} label={t.member} 
-          value={<DateText value={(profile.createdAt)}/>} />
+          <InfoRow icon={Calendar} label={t.member} value={<DateText value={profile.createdAt} />} />
           <InfoRow
             icon={Shield}
             label={t.emailStatus}
@@ -105,9 +102,8 @@ export default function OverviewTab({ profile, contracts, requests, messages }: 
           />
         </div>
       </div>
-
-       
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+  
+      <div className="grid grid-cols-1 gap-4">
         <StatCard label={t.requests} value={pendingReqs} color="amber" />
         <StatCard label={t.contracts} value={activeContracts} color="emerald" />
         <StatCard label={t.unreadMessages} value={unreadCount} color="rose" />

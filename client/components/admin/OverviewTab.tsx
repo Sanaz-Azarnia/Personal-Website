@@ -55,9 +55,8 @@ export default function OverviewTab({ users, contracts, requests, messages }: Pr
 
   return (
     <div className="space-y-6">
-       
       {unreadCount > 0 && (
-        <div className="bg-sky-500/10 border border-sky-500/25 rounded-xl px-5 py-4 flex items-center justify-between">
+        <div className="bg-sky-500/10 border border-sky-500/25 rounded-xl px-4 md:px-5 py-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="relative">
               <Bell className="w-5 h-5 text-sky-400" />
@@ -71,14 +70,14 @@ export default function OverviewTab({ users, contracts, requests, messages }: Pr
           </div>
           <Link
             href="/admin/messages"
-            className="text-sky-400 hover:text-sky-300 text-sm font-medium px-3 py-1.5 rounded-lg hover:bg-sky-500/10 transition-colors"
+            className="text-sky-400 hover:text-sky-300 text-sm font-medium px-3 py-1.5 rounded-lg hover:bg-sky-500/10 transition-colors whitespace-nowrap"
           >
             {t.viewMessages}
           </Link>
         </div>
       )}
-
-      <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
+  
+      <div className="grid grid-cols-1 gap-4">
         {stats.map((s) => (
           <div key={s.label} className={`${s.bg} border ${s.border} rounded-xl p-5`}>
             <div className="flex items-center justify-between mb-3">
@@ -90,9 +89,8 @@ export default function OverviewTab({ users, contracts, requests, messages }: Pr
           </div>
         ))}
       </div>
-
-     
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+  
+      <div className="grid grid-cols-1 gap-4">
         <AlertCard label={t.pendingReqs} value={pendingReqs} color="amber" />
         <AlertCard label={t.activeContracts} value={activeContracts} color="emerald" />
         <AlertCard label={t.unreadMessages} value={unreadCount} color="rose" />

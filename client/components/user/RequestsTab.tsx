@@ -68,10 +68,10 @@ export default function RequestsTab({ requests, onRefresh }: Props) {
           {t.newRequest}
         </button>
       </div>
-
+  
       {showForm && <RequestForm onClose={() => setShowForm(false)} onSuccess={onRefresh} />}
-
-      <div className="grid gap-3">
+  
+      <div className="grid gap-3 max-h-[calc(100vh-200px)] overflow-y-auto custom-scroll pr-2">
         {requests.map((req) => (
           <RequestCard key={req.id} request={req} />
         ))}

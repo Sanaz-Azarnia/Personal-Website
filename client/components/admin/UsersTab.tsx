@@ -1,4 +1,3 @@
-//components/admin/UsersTab.tsx
 "use client";
 
 import { useState, useEffect } from "react";
@@ -55,10 +54,9 @@ export default function UsersTab({ users, onRefresh }: Props) {
   const searchParams = useSearchParams();
   const { locale } = useLanguageContext();
   const t = translations[locale];
-  
+
   const [search, setSearch] = useState(searchParams.get("search") || "");
   const [showForm, setShowForm] = useState(false);
-
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -89,16 +87,17 @@ export default function UsersTab({ users, onRefresh }: Props) {
         </div>
         <button
           onClick={() => setShowForm(!showForm)}
-          className="flex items-center gap-2 bg-sky-600 hover:bg-sky-500 text-white text-sm font-medium rounded-lg px-4 py-2 transition-colors whitespace-nowrap"
+          className="flex items-center gap-2 bg-sky-600 hover:bg-sky-500 text-white text-sm font-medium rounded-lg px-3 sm:px-4 py-2 transition-colors whitespace-nowrap"
         >
           <Plus className="w-4 h-4" />
-          {t.newUser}
+          <span className="hidden sm:inline">{t.newUser}</span>
         </button>
       </div>
 
       {showForm && <UserForm onClose={() => setShowForm(false)} onSuccess={onRefresh} />}
 
-      <div className="bg-zinc-900/40 border border-zinc-800 rounded-xl overflow-hidden">
+      {/* 👇 دسکتاپ: جدول */}
+      <div className="hidden md:block bg-zinc-900/40 border border-zinc-800 rounded-xl overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-sm table-fixed">
             <colgroup>
@@ -143,6 +142,19 @@ export default function UsersTab({ users, onRefresh }: Props) {
           </table>
         </div>
       </div>
+
+      {/* 👇 موبایل: کارت‌های ریسپانسیو با اسکرول داخلی */}
+      <div className="md:hidden space-y-3 max-h-[calc(100vh-280px)] overflow-y-auto custom-scroll pr-2">
+        {users.length === 0 ? (
+          <div className="text-center py-8 text-zinc-500">
+            {locale === "fa" ? "کاربری یافت نشد" : "No users found"}
+          </div>
+        ) : (
+          users.map((user) => (
+            <UserCard key={user.id} user={user} onRefresh={onRefresh} />
+          ))
+        )}
+      </div>
     </div>
   );
 }
@@ -177,7 +189,7 @@ function UserRow({ user, onRefresh }: { user: User; onRefresh: () => void }) {
         </div>
       </td>
       <td className="px-4 py-3 text-zinc-500 text-xs border-r border-zinc-800/50 align-middle text-center">
-        {<DateText value={(user.createdAt)}/>}
+        {<DateText value={user.createdAt} />}
       </td>
       <td className="px-4 py-3 align-middle">
         <div className="flex items-center justify-center gap-2">
@@ -194,6 +206,69 @@ function UserRow({ user, onRefresh }: { user: User; onRefresh: () => void }) {
         </div>
       </td>
     </tr>
+  );
+}
+
+/* 👇 کامپوننت جدید برای نمایش کارت‌ها در موبایل */
+function UserCard({ user, onRefresh }: { user: User; onRefresh: () => void }) {
+  const { locale } = useLanguageContext();
+  const t = translations[locale];
+  const [loading, setLoading] = useState(false);
+
+  async function handleDelete() {
+    if (!confirm(t.deleteConfirm)) return;
+    setLoading(true);
+    try {
+      await deleteUserAction(user.id);
+      onRefresh();
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <div className="bg-zinc-900/60 border border-zinc-800 rounded-xl p-4 hover:border-zinc-700 transition-all">
+      <div className="flex items-start justify-between gap-3 mb-3">
+        <div className="flex-1 min-w-0">
+          <h3 className="text-zinc-100 font-medium text-sm mb-1.5 truncate">
+            {user.fullName}
+          </h3>
+          <a
+            href={`mailto:${user.email}`}
+            className="text-sky-400/80 text-xs break-all hover:text-sky-300 transition-colors"
+          >
+            {user.email}
+          </a>
+        </div>
+        <StatusBadge status={user.isActive ? "active" : "inactive"} type="user" />
+      </div>
+
+      <div className="flex items-center justify-between pt-3 border-t border-zinc-800">
+        <div className="text-zinc-500 text-xs">
+          <DateText value={user.createdAt} />
+        </div>
+        <div className="flex items-center gap-2">
+          <button
+            className="p-2 text-zinc-400 hover:text-sky-400 hover:bg-sky-500/10 rounded-lg transition-colors"
+            title="Edit"
+          >
+            <Pencil className="w-4 h-4" />
+          </button>
+          <button
+            onClick={handleDelete}
+            disabled={loading}
+            className="p-2 text-zinc-400 hover:text-rose-400 hover:bg-rose-500/10 rounded-lg transition-colors"
+            title="Delete"
+          >
+            {loading ? (
+              <Loader2 className="w-4 h-4 animate-spin" />
+            ) : (
+              <Trash2 className="w-4 h-4" />
+            )}
+          </button>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -223,17 +298,48 @@ function UserForm({ onClose, onSuccess }: { onClose: () => void; onSuccess: () =
 
   return (
     <form onSubmit={handleSubmit} className="bg-zinc-900/60 border border-zinc-800 rounded-xl p-5 space-y-3">
-      <div className="grid grid-cols-2 gap-3">
-        <input name="fullName" placeholder={t.fullName} required className="bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-sky-500/50 focus:outline-none" />
-        <input name="email" type="email" placeholder={t.emailPlaceholder} required className="bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-sky-500/50 focus:outline-none" />
-        <input name="password" type="password" placeholder={t.password} required className="bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-sky-500/50 focus:outline-none" />
-        <input name="phone" placeholder={t.phone} className="bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-sky-500/50 focus:outline-none" />
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <input
+          name="fullName"
+          placeholder={t.fullName}
+          required
+          className="bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-sky-500/50 focus:outline-none"
+        />
+        <input
+          name="email"
+          type="email"
+          placeholder={t.emailPlaceholder}
+          required
+          className="bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-sky-500/50 focus:outline-none"
+        />
+        <input
+          name="password"
+          type="password"
+          placeholder={t.password}
+          required
+          className="bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-sky-500/50 focus:outline-none"
+        />
+        <input
+          name="phone"
+          placeholder={t.phone}
+          className="bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-sky-500/50 focus:outline-none"
+        />
       </div>
       <div className="flex items-center gap-2">
-        <button type="submit" disabled={loading} className="bg-sky-600 hover:bg-sky-500 text-white text-sm rounded-lg px-4 py-2 transition-colors">
+        <button
+          type="submit"
+          disabled={loading}
+          className="bg-sky-600 hover:bg-sky-500 text-white text-sm rounded-lg px-4 py-2 transition-colors"
+        >
           {loading ? "..." : t.submit}
         </button>
-        <button type="button" onClick={onClose} className="text-zinc-400 text-sm hover:text-zinc-200 px-3 py-2">{t.cancel}</button>
+        <button
+          type="button"
+          onClick={onClose}
+          className="text-zinc-400 text-sm hover:text-zinc-200 px-3 py-2"
+        >
+          {t.cancel}
+        </button>
       </div>
     </form>
   );

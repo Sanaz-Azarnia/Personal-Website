@@ -67,8 +67,8 @@ export default function RequestsTab({ requests, onRefresh }: Props) {
           <option value="Rejected">{t.rejected}</option>
         </select>
       </div>
-
-      <div className="grid gap-3">
+  
+      <div className="grid gap-3 max-h-[calc(100vh-200px)] overflow-y-auto custom-scroll pr-2">
         {filtered.map((req) => (
           <RequestCard key={req.id} request={req} onRefresh={onRefresh} />
         ))}

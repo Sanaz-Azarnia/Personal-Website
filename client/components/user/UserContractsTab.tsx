@@ -117,8 +117,8 @@ export default function UserContractsTab({ contracts, onRefresh }: Props) {
         </h2>
         <span className="text-zinc-500 text-xs">{localContracts.length} contracts</span>
       </div>
-
-      <div className="grid gap-3">
+  
+      <div className="grid gap-3 max-h-[calc(100vh-200px)] overflow-y-auto custom-scroll pr-2">
         {localContracts.map((contract) => (
           <UserContractCard
             key={contract.id}
@@ -132,7 +132,7 @@ export default function UserContractsTab({ contracts, onRefresh }: Props) {
           <EmptyState icon={FileText} message={t.empty} />
         )}
       </div>
-
+  
       {selectedContract && (
         <ContractDetailModal
           contract={selectedContract}
