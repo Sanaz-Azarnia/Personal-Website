@@ -42,21 +42,40 @@ export default function OverviewTab({ users, contracts, requests, messages }: Pr
   const t = translations[locale];
 
   const stats = [
-    { label: t.users, value: users.length, icon: Users, color: "text-sky-400", bg: "bg-sky-500/10", border: "border-sky-500/20" },
-    { label: t.contracts, value: contracts.length, icon: FileText, color: "text-emerald-400", bg: "bg-emerald-500/10", border: "border-emerald-500/20" },
-    { label: t.requests, value: requests.length, icon: Handshake, color: "text-sky-400", bg: "bg-sky-500/10", border: "border-sky-500/20" },
+    {
+      label: t.users,
+      value: users.length,
+      icon: Users,
+      color: "text-sky-400",
+      bg: "bg-sky-500/10",
+      border: "border-sky-500/20",
+    },
+    {
+      label: t.contracts,
+      value: contracts.length,
+      icon: FileText,
+      color: "text-emerald-400",
+      bg: "bg-emerald-500/10",
+      border: "border-emerald-500/20",
+    },
+    {
+      label: t.requests,
+      value: requests.length,
+      icon: Handshake,
+      color: "text-sky-400",
+      bg: "bg-sky-500/10",
+      border: "border-sky-500/20",
+    },
   ];
 
   const pendingReqs = requests.filter((r) => r.status === "Pending").length;
   const activeContracts = contracts.filter((c) => c.status === "Active").length;
-
-   
   const unreadCount = messages.filter((m) => !m.isFromAdmin && !m.isReadByAdmin).length;
 
   return (
     <div className="space-y-6">
       {unreadCount > 0 && (
-        <div className="bg-sky-500/10 border border-sky-500/25 rounded-xl px-4 md:px-5 py-4 flex items-center justify-between gap-3">
+        <div className="bg-sky-500/10 border border-sky-500/25 rounded-xl px-4 md:px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="relative">
               <Bell className="w-5 h-5 text-sky-400" />
@@ -68,16 +87,18 @@ export default function OverviewTab({ users, contracts, requests, messages }: Pr
                 : t.newMsgAlert.replace("{count}", String(unreadCount))}
             </span>
           </div>
+
           <Link
             href="/admin/messages"
-            className="text-sky-400 hover:text-sky-300 text-sm font-medium px-3 py-1.5 rounded-lg hover:bg-sky-500/10 transition-colors whitespace-nowrap"
+            className="text-sky-400 hover:text-sky-300 text-sm font-medium px-3 py-1.5 rounded-lg hover:bg-sky-500/10 transition-colors whitespace-nowrap w-fit"
           >
             {t.viewMessages}
           </Link>
         </div>
       )}
-  
-      <div className="grid grid-cols-1 gap-4">
+
+      {/* دسکتاپ مثل قبل، موبایل ستونی */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {stats.map((s) => (
           <div key={s.label} className={`${s.bg} border ${s.border} rounded-xl p-5`}>
             <div className="flex items-center justify-between mb-3">
@@ -89,8 +110,8 @@ export default function OverviewTab({ users, contracts, requests, messages }: Pr
           </div>
         ))}
       </div>
-  
-      <div className="grid grid-cols-1 gap-4">
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <AlertCard label={t.pendingReqs} value={pendingReqs} color="amber" />
         <AlertCard label={t.activeContracts} value={activeContracts} color="emerald" />
         <AlertCard label={t.unreadMessages} value={unreadCount} color="rose" />
@@ -101,14 +122,27 @@ export default function OverviewTab({ users, contracts, requests, messages }: Pr
 
 function AlertCard({ label, value, color }: { label: string; value: number; color: string }) {
   const colorMap: Record<string, { bg: string; text: string; border: string }> = {
-    amber: { bg: "bg-amber-500/5", text: "text-amber-400", border: "border-amber-500/15" },
-    emerald: { bg: "bg-emerald-500/5", text: "text-emerald-400", border: "border-emerald-500/15" },
-    rose: { bg: "bg-rose-500/5", text: "text-rose-400", border: "border-rose-500/15" },
+    amber: {
+      bg: "bg-amber-500/5",
+      text: "text-amber-400",
+      border: "border-amber-500/15",
+    },
+    emerald: {
+      bg: "bg-emerald-500/5",
+      text: "text-emerald-400",
+      border: "border-emerald-500/15",
+    },
+    rose: {
+      bg: "bg-rose-500/5",
+      text: "text-rose-400",
+      border: "border-rose-500/15",
+    },
   };
+
   const c = colorMap[color];
 
   return (
-    <div className={`${c.bg} border ${c.border} rounded-xl px-5 py-4 flex items-center justify-between`}>
+    <div className={`${c.bg} border ${c.border} rounded-xl px-4 md:px-5 py-4 flex items-center justify-between gap-3`}>
       <span className="text-zinc-400 text-sm">{label}</span>
       <span className={`text-xl font-bold ${c.text}`}>{value}</span>
     </div>

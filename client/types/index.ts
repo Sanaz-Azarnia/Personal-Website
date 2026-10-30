@@ -19,6 +19,18 @@ export interface UserProfile {
   }
 
    
+export interface AdminUserDetail {
+  id: string;
+  email: string;
+  fullName: string;
+  phone: string | null;
+  createdAt: string;
+  isActive: boolean;
+  contractsCount: number;
+  collaborationRequestsCount: number;
+  messagesCount: number;
+}
+   
   export interface Contract {
     id: string;
     userId: string;

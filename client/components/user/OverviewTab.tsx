@@ -1,7 +1,6 @@
 "use client";
 
 import { useLanguageContext } from "@/contexts/LanguageContext";
-import { formatDate } from "@/lib/formatDate";
 import { UserProfile, Contract, CollaborationRequest, Message } from "@/types";
 import { User, Mail, Phone, Calendar, Shield, Bell } from "lucide-react";
 import Link from "next/link";
@@ -53,8 +52,6 @@ const translations = {
 export default function OverviewTab({ profile, contracts, requests, messages }: Props) {
   const pendingReqs = requests.filter((r) => r.status === "Pending").length;
   const activeContracts = contracts.filter((c) => c.status === "Active").length;
-
-   
   const unreadCount = messages.filter((m) => m.isFromAdmin && !m.isReadByUser).length;
 
   const { locale } = useLanguageContext();
@@ -63,7 +60,7 @@ export default function OverviewTab({ profile, contracts, requests, messages }: 
   return (
     <div className="space-y-6">
       {unreadCount > 0 && (
-        <div className="bg-amber-500/10 border border-amber-500/25 rounded-xl px-4 md:px-5 py-4 flex items-center justify-between gap-3">
+        <div className="bg-amber-500/10 border border-amber-500/25 rounded-xl px-4 md:px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="relative">
               <Bell className="w-5 h-5 text-amber-400" />
@@ -75,25 +72,37 @@ export default function OverviewTab({ profile, contracts, requests, messages }: 
                 : t.newMsgAlert.replace("{count}", String(unreadCount))}
             </span>
           </div>
+
           <Link
             href="/user/messages"
-            className="text-amber-400 hover:text-amber-300 text-sm font-medium px-3 py-1.5 rounded-lg hover:bg-amber-500/10 transition-colors whitespace-nowrap"
+            className="text-amber-400 hover:text-amber-300 text-sm font-medium px-3 py-1.5 rounded-lg hover:bg-amber-500/10 transition-colors whitespace-nowrap w-fit"
           >
             {t.viewMessages}
           </Link>
         </div>
       )}
-  
+
+      {/* Profile Card */}
       <div className="bg-zinc-900/60 border border-zinc-800 rounded-xl p-4 md:p-6">
         <h2 className="text-zinc-100 font-semibold text-lg mb-4 flex items-center gap-2">
           <User className="w-5 h-5 text-emerald-400" />
           {t.profile}
         </h2>
-        <div className="grid grid-cols-1 gap-4">
-          <InfoRow icon={User} label={t.name} value={`${profile.firstName} ${profile.lastName}`} />
+
+        {/* دسکتاپ دو ستونه، موبایل تک ستونه */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <InfoRow
+            icon={User}
+            label={t.name}
+            value={`${profile.firstName} ${profile.lastName}`}
+          />
           <InfoRow icon={Mail} label={t.email} value={profile.email} />
           <InfoRow icon={Phone} label={t.phone} value={profile.phoneNumber} />
-          <InfoRow icon={Calendar} label={t.member} value={<DateText value={profile.createdAt} />} />
+          <InfoRow
+            icon={Calendar}
+            label={t.member}
+            value={<DateText value={profile.createdAt} />}
+          />
           <InfoRow
             icon={Shield}
             label={t.emailStatus}
@@ -102,8 +111,9 @@ export default function OverviewTab({ profile, contracts, requests, messages }: 
           />
         </div>
       </div>
-  
-      <div className="grid grid-cols-1 gap-4">
+
+      {/* Stats: دسکتاپ 3 ستونه، موبایل ستونی */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <StatCard label={t.requests} value={pendingReqs} color="amber" />
         <StatCard label={t.contracts} value={activeContracts} color="emerald" />
         <StatCard label={t.unreadMessages} value={unreadCount} color="rose" />
@@ -112,13 +122,23 @@ export default function OverviewTab({ profile, contracts, requests, messages }: 
   );
 }
 
-function InfoRow({ icon: Icon, label, value, color = "text-zinc-300" }: { icon: any; label: string; value: ReactNode; color?: string }) {
+function InfoRow({
+  icon: Icon,
+  label,
+  value,
+  color = "text-zinc-300",
+}: {
+  icon: any;
+  label: string;
+  value: ReactNode;
+  color?: string;
+}) {
   return (
-    <div className="flex items-center gap-3">
-      <Icon className="w-4 h-4 text-zinc-500" />
-      <div>
+    <div className="flex items-center gap-3 min-w-0">
+      <Icon className="w-4 h-4 text-zinc-500 shrink-0" />
+      <div className="min-w-0">
         <p className="text-zinc-600 text-xs">{label}</p>
-        <p className={`text-sm font-medium ${color}`}>{value}</p>
+        <p className={`text-sm font-medium break-words ${color}`}>{value}</p>
       </div>
     </div>
   );
@@ -126,10 +146,23 @@ function InfoRow({ icon: Icon, label, value, color = "text-zinc-300" }: { icon: 
 
 function StatCard({ label, value, color }: { label: string; value: number; color: string }) {
   const colors: Record<string, { bg: string; text: string; border: string }> = {
-    amber: { bg: "bg-amber-500/5", text: "text-amber-400", border: "border-amber-500/15" },
-    emerald: { bg: "bg-emerald-500/5", text: "text-emerald-400", border: "border-emerald-500/15" },
-    rose: { bg: "bg-rose-500/5", text: "text-rose-400", border: "border-rose-500/15" },
+    amber: {
+      bg: "bg-amber-500/5",
+      text: "text-amber-400",
+      border: "border-amber-500/15",
+    },
+    emerald: {
+      bg: "bg-emerald-500/5",
+      text: "text-emerald-400",
+      border: "border-emerald-500/15",
+    },
+    rose: {
+      bg: "bg-rose-500/5",
+      text: "text-rose-400",
+      border: "border-rose-500/15",
+    },
   };
+
   const c = colors[color];
 
   return (

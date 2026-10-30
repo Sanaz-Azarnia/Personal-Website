@@ -1,8 +1,8 @@
-"use client";
+ "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import { useSession, signOut } from "next-auth/react";
+import { useSession } from "next-auth/react";
 import { NavLinks } from "./NavLinks";
 import { SignOutButton } from "./SignOutButton";
 import { AuthButton } from "./AuthButton";
@@ -32,19 +32,21 @@ export default function Header() {
           </span>
         </Link>
 
-        <div className="hidden md:flex items-center gap-6">
+        {/* 👇 دسکتاپ: از 1051px به بالا */}
+        <div className="hidden min-[1051px]:flex items-center gap-6">
           <NavLinks isAuthenticated={isAuthenticated} userRole={userRole} />
         </div>
 
-        <div className="hidden md:flex items-center gap-4">
+        <div className="hidden min-[1051px]:flex items-center gap-4">
           <LanguageToggle />
           {isAuthenticated ? <SignOutButton /> : <AuthButton />}
         </div>
 
-        <div className="flex md:hidden items-center gap-3">
+        {/* 👇 موبایل: زیر 1051px */}
+        <div className="flex min-[1051px]:hidden items-center gap-3">
           <LanguageToggle />
           <button
-            className="md:hidden p-2 text-zinc-400 hover:text-zinc-100"
+            className="min-[1051px]:hidden p-2 text-zinc-400 hover:text-zinc-100"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle menu"
           >

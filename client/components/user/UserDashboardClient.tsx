@@ -9,7 +9,7 @@ import RequestsTab from "./RequestsTab";
 import UserContractsTab from "./UserContractsTab";
 import MessagesTab from "./MessagesTab";
 import { useLanguageContext } from "@/contexts/LanguageContext";
-import { PanelLeft } from "lucide-react";  
+import { PanelLeft } from "lucide-react";
 
 interface Props {
   initialProfile: UserProfile | null;
@@ -132,14 +132,12 @@ export default function UserDashboardClient({
           >
             <PanelLeft className="w-5 h-5" />
           </button>
-          <div className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded-md bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center">
-              <span className="text-white font-bold text-xs">U</span>
-            </div>
-            <span className="text-zinc-100 text-sm font-medium">{t.profileTitle}</span>
-          </div>
+
+          <span className="text-sky-300 text-sm font-semibold">
+            {t.profileTitle}
+          </span>
         </div>
-  
+
         <div className="flex-1 p-3 md:p-8 overflow-x-hidden">
           <div className="w-full">{renderTab()}</div>
         </div>

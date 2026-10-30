@@ -1,4 +1,3 @@
-// components/navigation/MobileMenu.tsx
 "use client";
 
 import { useSession } from "next-auth/react";
@@ -20,7 +19,7 @@ export function MobileMenu({ open, onClose, isAuthenticated, userRole }: MobileM
   if (!open) return null;
 
   return (
-    <div className="md:hidden border-t border-zinc-800 bg-zinc-950 px-6 py-4">
+    <div className="min-[1051px]:hidden border-t border-zinc-800 bg-zinc-950 px-6 py-4">
       <div className="flex flex-col gap-4">
         <NavLinks mobile onClick={onClose} isAuthenticated={isAuth} userRole={userRole} />
 

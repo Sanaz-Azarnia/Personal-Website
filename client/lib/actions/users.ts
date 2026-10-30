@@ -2,7 +2,7 @@
 import { apiFetch } from "@/lib/api-client";
 import { requireAdmin, requireUser } from "@/lib/auth";
 import { revalidatePath } from "next/cache";
-import type { User, UserProfile } from "@/types";
+import type { User, UserProfile , AdminUserDetail} from "@/types";
 
 export async function createUserAction(data: { email: string; password: string; fullName: string; phone?: string; isAdmin: boolean }) {
   await requireAdmin();
@@ -29,5 +29,14 @@ export async function updateMyProfileAction(data: Partial<UserProfile>) {
   await requireUser();
   const result = await apiFetch<UserProfile>("/user/profile", { method: "PUT", body: JSON.stringify(data) });
   revalidatePath("/user/profile");
+  return result;
+}
+
+export async function getUserDetailAction(userId: string) {
+  await requireAdmin();
+  const result = await apiFetch<AdminUserDetail>(`/admin/users/${userId}`, { method: "GET" });
+  if (!result) {
+    throw new Error("User not found");
+  }
   return result;
 }
