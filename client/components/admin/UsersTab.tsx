@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { User, UserProfile } from "@/types";
+import { User, AdminUserDetail  } from "@/types";
 import StatusBadge from "./StatusBadge";
 import { Search, Plus, Pencil, Trash2, Loader2, Eye } from "lucide-react";
 import { useLanguageContext } from "@/contexts/LanguageContext";
@@ -74,7 +74,7 @@ export default function UsersTab({ users, onRefresh }: Props) {
 
   // 👇 State های جدید
   const [editingUser, setEditingUser] = useState<User | null>(null);
-  const [detailUser, setDetailUser] = useState<UserProfile | null>(null);
+  const [detailUser, setDetailUser] = useState<AdminUserDetail | null>(null);
   const [detailLoading, setDetailLoading] = useState<string | null>(null);
 
   useEffect(() => {
