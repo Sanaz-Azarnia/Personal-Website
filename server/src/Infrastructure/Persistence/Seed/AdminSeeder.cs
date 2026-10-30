@@ -19,8 +19,7 @@ public static class AdminSeeder
 
         var adminEmail = configuration["ADMIN_EMAIL"];
         var adminPassword = configuration["ADMIN_PASSWORD"];
-        var adminPhone = configuration["ADMIN_PHONE"]; // ← نیاز داری
-
+        var adminPhone = configuration["ADMIN_PHONE"];  
         if (string.IsNullOrWhiteSpace(adminEmail) || 
             string.IsNullOrWhiteSpace(adminPassword) ||
             string.IsNullOrWhiteSpace(adminPhone))
@@ -29,12 +28,12 @@ public static class AdminSeeder
         var email = Email.Create(adminEmail);
 
         var existingAdmin = await dbContext.Users
-            .FirstOrDefaultAsync(u => u.Email.Value == adminEmail); // Email با Email مقایسه می‌شه
+            .FirstOrDefaultAsync(u => u.Email.Value == adminEmail);  
 
         if (existingAdmin != null)
             return;
 
-        // ساخت User با متد Register (چون constructor private هست)
+         
         var adminUser = User.Register(
             firstName: "Admin",
             lastName: "Admin",
@@ -43,7 +42,7 @@ public static class AdminSeeder
             phoneNumber: adminPhone
         );
 
-        // تغییر Role و ConfirmEmail با متدهای دامنه
+         
         adminUser.SetRole(UserRole.Admin);
         adminUser.ConfirmEmail();
 
