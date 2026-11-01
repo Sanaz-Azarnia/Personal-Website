@@ -35,28 +35,28 @@ export default function MainPage() {
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[150px] bg-[#00d4ff]/10 rounded-full blur-[80px] pointer-events-none -z-10" />
 
             {/* باکس حاوی هر سه بج */}
-            <div className="inline-flex items-center gap-4 rounded-full bg-cyan-700/30 backdrop-blur-md border-2 border-cyan-900/50 px-5 py-2.5 mb-4">
+            <div className="inline-flex items-center gap-4 rounded-full bg-cyan-700/10 backdrop-blur-md border-2 border-cyan-900/50 px-5 py-2.5 mb-4">
                 {/* Badge با نقطه چشمک‌زن */}
                 <span className="inline-flex items-center gap-2 text-sky-400">
                     <span className="relative flex h-1.5 w-1.5">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
-                        <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-white" />
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75" />
+                        <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-sky-400" />
                     </span>
                     {t.badge}
                 </span>
 
                 <span className="inline-flex items-center gap-2 text-sky-400">
                     <span className="relative flex h-1.5 w-1.5">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
-                        <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-white" />
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75" />
+                        <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-sky-400" />
                     </span>
                     {t.product}
                 </span>
 
                 <span className="inline-flex items-center gap-2 text-sky-400">
                     <span className="relative flex h-1.5 w-1.5">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
-                        <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-white" />
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75" />
+                        <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-sky-400" />
                     </span>
                     {t.devops}
                 </span>
