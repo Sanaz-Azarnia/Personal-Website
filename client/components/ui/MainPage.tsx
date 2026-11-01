@@ -4,7 +4,7 @@ import { useLanguageContext } from "@/contexts/LanguageContext";
 
 const translations = {
     fa: {
-        badge: "مهندس Full-Stack",
+        badge: "مهندس فول استک",
         product: "مهندس محصول",
         devops: "مهندس دواپس",
         head: "ایده در ذهن شکل می‌گیرد؛ اما با ساختن، به واقعیت تبدیل می‌شود.",
@@ -14,7 +14,7 @@ const translations = {
 
     },
     en: {
-        badge: "Full-Stack Engineer",
+        badge: "Full Stack Engineer",
         product: "Product Engineer",
         devops: "DevOps Engineer",
         head: "An idea takes shape in the mind; but through building, it becomes reality.",
@@ -37,7 +37,7 @@ export default function MainPage() {
             {/* باکس حاوی هر سه بج */}
             <div className="inline-flex items-center gap-4 rounded-full bg-cyan-700/30 backdrop-blur-md border-2 border-cyan-900/50 px-5 py-2.5 mb-4">
                 {/* Badge با نقطه چشمک‌زن */}
-                <span className="inline-flex items-center gap-2 text-white">
+                <span className="inline-flex items-center gap-2 text-sky-400">
                     <span className="relative flex h-1.5 w-1.5">
                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
                         <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-white" />
@@ -45,7 +45,7 @@ export default function MainPage() {
                     {t.badge}
                 </span>
 
-                <span className="inline-flex items-center gap-2 text-white">
+                <span className="inline-flex items-center gap-2 text-sky-400">
                     <span className="relative flex h-1.5 w-1.5">
                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
                         <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-white" />
@@ -53,7 +53,7 @@ export default function MainPage() {
                     {t.product}
                 </span>
 
-                <span className="inline-flex items-center gap-2 text-white">
+                <span className="inline-flex items-center gap-2 text-sky-400">
                     <span className="relative flex h-1.5 w-1.5">
                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
                         <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-white" />
