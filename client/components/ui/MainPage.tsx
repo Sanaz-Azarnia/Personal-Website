@@ -30,36 +30,37 @@ export default function MainPage() {
     const { locale } = useLanguageContext();
     const t = translations[locale];
     return (
-
-
         <div className="text-center mb-6 md:mb-8 relative">
             {/* Glow ambient پشت متن */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[150px] bg-[#00d4ff]/10 rounded-full blur-[80px] pointer-events-none -z-10" />
 
-            {/* Badge با نقطه چشمک‌زن */}
-            <span className="inline-flex items-center gap-2">
-                <span className="relative flex h-1.5 w-1.5">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00d4ff] opacity-75" />
-                    <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#00d4ff]" />
+            {/* باکس حاوی هر سه بج */}
+            <div className="inline-flex items-center gap-4 rounded-xl bg-sky-400 border-2 border-sky-600 px-5 py-2.5 mb-4">
+                {/* Badge با نقطه چشمک‌زن */}
+                <span className="inline-flex items-center gap-2 text-gray-900">
+                    <span className="relative flex h-1.5 w-1.5">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
+                        <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-white" />
+                    </span>
+                    {t.badge}
                 </span>
-                {t.badge}
-            </span>
 
-            <span className="inline-flex items-center gap-2">
-                <span className="relative flex h-1.5 w-1.5">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00d4ff] opacity-75" />
-                    <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#00d4ff]" />
+                <span className="inline-flex items-center gap-2 text-gray-900">
+                    <span className="relative flex h-1.5 w-1.5">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
+                        <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-white" />
+                    </span>
+                    {t.product}
                 </span>
-                {t.product}
-            </span>
 
-            <span className="inline-flex items-center gap-2">
-                <span className="relative flex h-1.5 w-1.5">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00d4ff] opacity-75" />
-                    <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#00d4ff]" />
+                <span className="inline-flex items-center gap-2 text-gray-900">
+                    <span className="relative flex h-1.5 w-1.5">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
+                        <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-white" />
+                    </span>
+                    {t.devops}
                 </span>
-                {t.devops}
-            </span>
+            </div>
 
             {/* Headline با گرادیان */}
             <h1 className="text-lg md:text-xl lg:text-2xl font-bold tracking-tight leading-[1.1] mb-3">
@@ -72,7 +73,6 @@ export default function MainPage() {
             <p className="text-sm md:text-base text-gray-400 max-w-lg mx-auto leading-relaxed">
                 {t.subHead}
             </p>
-
         </div>
     );
 }
