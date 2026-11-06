@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { checkHasMessagesClient } from "@/lib/client-api";
 import { useLanguageContext } from "@/contexts/LanguageContext";
+import { useSession } from "next-auth/react";
 
 const translations = {
   fa: {
@@ -33,11 +34,14 @@ const translations = {
 export default function ChatWidget() {
   const { locale } = useLanguageContext();
   const t = translations[locale];
-
+  const { data: session, status } = useSession();
   const [hasMessages, setHasMessages] = useState<boolean | null>(null);
   const [isOpen, setIsOpen] = useState(false);
 
   const pathname = usePathname() ?? "";
+
+  const role = (session?.user?.role ?? "").toLowerCase();
+  const userRole: "admin" | "user" = role === "admin" ? "admin" : "user";
 
   // تبدیل مسیر به сегمنت‌ها
   // مثلاً /fa/user/messages می‌شود: ["fa", "user", "messages"]
@@ -59,6 +63,8 @@ export default function ChatWidget() {
 
     checkHasMessagesClient().then(setHasMessages);
   }, [isMessagesPage]);
+
+  const chatHref = `/${userRole}/messages`;
 
   // اگر صفحه پیام‌ها بود، ویجت را اصلاً نمایش نده
   if (isMessagesPage) {
@@ -94,7 +100,7 @@ export default function ChatWidget() {
           </p>
 
           <Link
-            href="/chat"
+            href={chatHref}
             className="block w-full text-center bg-sky-600 hover:bg-sky-500 text-white text-sm font-medium rounded-xl py-3 transition-colors"
           >
             {hasMessages ? t.continueConversation : t.startChat}
