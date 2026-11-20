@@ -69,8 +69,8 @@ builder.Services.AddCors(options =>
     {
          policy.WithOrigins(
             "http://localhost:3000",    
-            "http://yourdomain.com",     
-            "https://yourdomain.com"    
+            "http://sanazazarnia.com",     
+            "https://sanazazarnia.com"     
             )
               .AllowAnyHeader()
               .AllowAnyMethod()
