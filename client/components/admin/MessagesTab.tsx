@@ -7,7 +7,7 @@ import { MessageSquare, Send, Reply, Trash2, Loader2, User, Shield, Plus } from 
 import { useLanguageContext } from "@/contexts/LanguageContext";
 import {
   sendAdminMessageAction,
-  replyToMessageAction,
+  adminReplyToMessageAction,
   deleteMessageAction,
 } from "@/lib/actions/messages";
 import { useRouter } from "next/navigation";
@@ -73,7 +73,7 @@ export default function MessagesTab({ messages, onRefresh, onUpdateMessage, user
 
     setLoading(true);
     try {
-      await replyToMessageAction({
+      await adminReplyToMessageAction({
         originalMessageId: replyTo,
         content: content.trim(),
       });

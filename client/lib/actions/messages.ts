@@ -15,12 +15,12 @@ export async function sendAdminMessageAction(data: { userId: string; content: st
   return result;
 }
 
-export async function replyToMessageAction(data: { originalMessageId: string; content: string }) {
-  const result = await apiFetch(`/messages`, {
+export async function adminReplyToMessageAction(data: { originalMessageId: string; content: string }) {
+  const result = await apiFetch(`/admin/messages/reply`, {
     method: "POST",
     body: JSON.stringify({
       content: data.content,
-      parentMessageId: data.originalMessageId,
+      originalMessageId: data.originalMessageId,
     }),
   });
   revalidatePath("/admin", "layout");
@@ -35,7 +35,7 @@ export async function deleteMessageAction(messageId: string) {
 }
 
 export async function markAdminMessageAsReadAction(messageId: string) {
-  return await apiFetch(`/messages/${messageId}/read`, { method: "PUT" });
+  return await apiFetch(`/messages/${messageId}/read`, { method: "PATCH" });
 }
 
 export async function sendMyMessageAction(data: { content: string; parentMessageId?: string }) {
@@ -48,7 +48,7 @@ export async function sendMyMessageAction(data: { content: string; parentMessage
 }
 
 export async function markMyMessageAsReadAction(messageId: string) {
-  return await apiFetch(`/messages/${messageId}/read`, { method: "PUT" });
+  return await apiFetch(`/messages/${messageId}/read`, { method: "PATCH" });
 }
 
 export async function markAllMessagesAsReadAction() {
